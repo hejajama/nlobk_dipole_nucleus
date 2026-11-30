@@ -1,5 +1,5 @@
 # Dipole-nucleus IC, Eq. (19) of arXiv:2311.10491, A=197 (Au), b=32 GeV^-1 = 6.3145 fm
-# NLOBK+MV+Bal+SD MAP (arXiv:2604.22332): Qs0^2=0.00721 GeV^2 gamma=1.0 e_c=1.0 sigma0/2=22.8 mb=58.5547 GeV^-2 C^2=TODO x0=1.00 Lambda_QCD=0.241 GeV
+# NLOBK+MV+Bal+SD MAP (arXiv:2604.22332): Qs0^2=0.00721 GeV^2 gamma=1.0 e_c=1.0 sigma0/2=22.8 mb=58.5547 GeV^-2 C^2=9.83 x0=1.00 Lambda_QCD=0.241 GeV
 # Woods-Saxon R_A=6.3691 fm d=0.54 fm; T_A(b)=1.041481e-04 GeV^2 = 2.674720e-03 fm^-2; A T_A(b) sigma0/2 = 1.201377
 # Mode: Eq.(19), optical Glauber (used at all b)
 # r [GeV^-1]  N(r)

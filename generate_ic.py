@@ -27,7 +27,7 @@ FITS = {
     "bal": {"name": "KCBK+Bal+SD", "dir": "kcbk_bal", "ref": "arXiv:2506.00487",
             "QS0SQR": 0.124, "GAMMA": 3.23, "SIGMA02_MB": 9.08, "C2": 1.74},
     "nlobk_mv_balsd": {"name": "NLOBK+MV+Bal+SD", "dir": "nlobk_mv_balsd", "ref": "arXiv:2604.22332",
-            "QS0SQR": 0.00721, "GAMMA": 1.0, "SIGMA02_MB": 22.8, "C2": "TODO"},
+            "QS0SQR": 0.00721, "GAMMA": 1.0, "SIGMA02_MB": 22.8, "C2": 9.83},
 }
 
 parser = argparse.ArgumentParser()
