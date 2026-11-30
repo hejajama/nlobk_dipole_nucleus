@@ -91,7 +91,7 @@ For `nlobk_mv_balsd` they are taken from
 | $\gamma$ | 3.23 | 1.6 | 1 |
 | $e_c$ | 1 | 1 | 1 |
 | $\sigma_0/2$ [mb] | 9.08 | 20.7 | 22.8 |
-| $C^2$ (running coupling) | 1.74 | 663 | TODO |
+| $C^2$ (running coupling) | 1.74 | 663 | 9.83 |
 | $x_0$ | 1 | 1 | 1 |
 | $\Lambda_\mathrm{QCD}$ [GeV] | 0.241 | 0.241 | 0.241 |
 | $N_f$ | 3 | 3 | 4 |
