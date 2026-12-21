@@ -19,13 +19,13 @@ import numpy as np
 from scipy.integrate import quad
 
 # Mass numbers of the nuclei
-NUCLEI = {"Au": 197, "Pb": 208, "Ag" : 40}
+NUCLEI = {"Au": 197, "Pb": 208, "Ag": 107}
 
 # Woods-Saxon parameters for specific nuclei: radius R_A [fm], surface thickness d [fm].
 # Nuclei not listed here use the default R_A = 1.12 A^{1/3} - 0.86 A^{-1/3} fm, d = 0.54 fm
 # (as in arXiv:2311.10491).
 WS_PARAMS = {
-    "Ag": {"R": 3.53, "d": 0.542},  # J. M. Finn et al., Nucl. Phys. A 274 (1976) 28 (as in IP-Glasma)
+    # "X": {"R": <R_A in fm>, "d": <d in fm>},
 }
 
 # Parameters of the fits: Qs0^2 [GeV^2], gamma, sigma0/2 [mb], C^2, e_c (default 1), x0 (default 1).
@@ -43,6 +43,12 @@ FITS = {
     "lo_mve": {"name": "LO rcBK MVe", "dir": "lo_mve", "ref": "arXiv:2311.10491 Table 1, gamma=1 (MAP)",
             "QS0SQR": 0.060, "GAMMA": 1.0, "SIGMA02_MB": 13.9, "C2": 4.60, "EC": 38.9, "X0": 0.01,
             "B_AUTO": True},
+    # LO rcBK MVe, posterior sample 0 of arXiv:2311.10491 (gamma=1 fit),
+    # github.com/camcasuga/bayesian_alldata LO_MVe/posteriorsamples.dat and LO_MVe/bks/0.dat
+    "lo_mve_cc_set_0": {"name": "LO rcBK MVe posterior sample 0", "dir": "lo_mve_cc_set_0",
+            "ref": "arXiv:2311.10491, camcasuga/bayesian_alldata LO_MVe sample 0",
+            "QS0SQR": 0.05442448717799685, "GAMMA": 1.0, "SIGMA02_MB": 14.34348699299733454,
+            "C2": 5.198474773289203, "EC": 58.53206606227086, "X0": 0.01, "B_AUTO": True},
     # LO rcBK (Balitsky rc), MV (gamma=1, e_c=1): Table 1 of arXiv:1309.6963
     "lo_mv1": {"name": "LO rcBK MV", "dir": "lo_mv1", "ref": "arXiv:1309.6963 Table 1, MV",
             "QS0SQR": 0.104, "GAMMA": 1.0, "SIGMA02_MB": 18.81, "C2": 14.5, "EC": 1.0, "X0": 0.01,

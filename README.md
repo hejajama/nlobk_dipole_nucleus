@@ -20,6 +20,7 @@ The evolution is computed with the [nlobk](https://github.com/hejajama/nlobk) so
 | `nlobk_mv_balsd/` | NLO BK, MV initial condition, Balitsky + smallest-dipole running coupling | `proton.dat`; `Au/`, `Pb/`: `<A>_b_<b>.dat` (evolved), `ic_<A>_b_<b>.dat` (initial conditions) |
 | `lo_mve/` | LO rcBK, MV$^e$ initial condition, Balitsky running coupling, MAP parameters | `proton.dat`; `Au/`, `Pb/`, `Ag/`: `<A>_b_<b>.dat` (evolved), `ic_<A>_b_<b>.dat` (initial conditions); `verify_<A>.png` |
 | `lo_mv1/` | LO rcBK, MV initial condition ($\gamma = 1$, $e_c = 1$), Balitsky running coupling | same as `lo_mve/` |
+| `lo_mve_cc_set_0/` | LO rcBK, MV$^e$ initial condition, Balitsky running coupling, posterior sample 0 | same as `lo_mve/` |
 
 Each fit directory holds the proton dipole `proton.dat` and one subdirectory per nucleus,
 named after the nucleus (`Au/`, `Pb/`, and `Ag/` for the LO rcBK fits).
@@ -37,7 +38,7 @@ The NLO BK dipoles (`nlobk_mv_balsd`) use the fit to HERA data in
 smallest-dipole running coupling in the NLO terms, $N_f = 4$ in the $n_f K_f$ term of the NLO BK,
 $r$-dependent $n_f$ when evaluating $\alpha_s$.
 
-The LO rcBK dipoles use two fits to HERA data, both with Balitsky running coupling,
+The LO rcBK dipoles use fits to HERA data, all with Balitsky running coupling,
 $N_f = 3$ and $x_0 = 0.01$:
 
 - `lo_mve`: MV$^e$ initial condition ($\gamma = 1$, $e_c$ free), MAP values of the
@@ -45,19 +46,28 @@ $N_f = 3$ and $x_0 = 0.01$:
   [arXiv:2311.10491](https://arxiv.org/abs/2311.10491), Table 1.
 - `lo_mv1`: MV initial condition ($\gamma = 1$, $e_c = 1$) from T. Lappi and H. Mäntysaari,
   [arXiv:1309.6963](https://arxiv.org/abs/1309.6963), Table 1.
+- `lo_mve_cc_set_0`: same setup as `lo_mve`, but with the parameters of posterior sample 0 of
+  the same fit, from `LO_MVe/posteriorsamples.dat` in
+  [github.com/camcasuga/bayesian_alldata](https://github.com/camcasuga/bayesian_alldata)
+  (the proton dipole of this sample is `LO_MVe/bks/0.dat` there).
 
 Dipoles from other setups will be added later.
 
 ### Grids
 
 - Dipole size: logarithmic grid, same for the nucleus and the proton:
+  $r \in [10^{-5}, 30]\ \mathrm{GeV}^{-1}$ (`kcbk_bal`, 101 points),
+  $r \in [10^{-5}, 200]\ \mathrm{GeV}^{-1}$ (`kcbk_pd`, 101 points),
+  $r \in [2\cdot 10^{-5}, 150]\ \mathrm{GeV}^{-1}$ (`nlobk_mv_balsd`, 121 points) and
+  $r \in [10^{-6}, 100]\ \mathrm{GeV}^{-1}$ (LO rcBK fits, 150 points).
 - Impact parameter (nucleus): $b = 0, 2, 4, \ldots\ \mathrm{GeV}^{-1}$, with one file per $b$. The grid stops at the first $b$ where $A\,T_A(b)\,\sigma_0/2 < 1$, i.e. where the saturation scale
   of the nucleus drops below that of the proton:
 
   | | Au | Pb | Ag |
   |---|---:|---:|---:|
-  | `lo_mve` | 32 | 32 | 16 |
-  | `lo_mv1` | 32 | 34 | 18 |
+  | `lo_mve` | 32 | 32 | 24 |
+  | `lo_mv1` | 32 | 34 | 26 |
+  | `lo_mve_cc_set_0` | 32 | 32 | 24 |
 
   ($b_\mathrm{max}$ in $\mathrm{GeV}^{-1}$.) At larger $b$ the dilute limit
   $N_A = A\,T_A(b)\,\frac{\sigma_0}{2} N_p$ can be used.
@@ -103,32 +113,33 @@ The values for $Q_{s,0}^2$, $\gamma$, $e_c$, $\sigma_0/2$ and $C^2$ are the MAP 
 
 For `nlobk_mv_balsd` they are the MAP values from
 [arXiv:2604.22332](https://arxiv.org/abs/2604.22332). For `lo_mve` they are the MAP values of
-the $\gamma = 1$ fit in [arXiv:2311.10491](https://arxiv.org/abs/2311.10491), and for `lo_mv1`
-the MV fit of [arXiv:1309.6963](https://arxiv.org/abs/1309.6963).
+the $\gamma = 1$ fit in [arXiv:2311.10491](https://arxiv.org/abs/2311.10491), for `lo_mv1`
+the MV fit of [arXiv:1309.6963](https://arxiv.org/abs/1309.6963), and for `lo_mve_cc_set_0`
+posterior sample 0 of the $\gamma = 1$ fit of arXiv:2311.10491 (full precision in `generate_ic.py`).
 
-| Parameter | `kcbk_bal` | `kcbk_pd` | `nlobk_mv_balsd` | `lo_mve` | `lo_mv1` |
-|-----------|-----------:|----------:|-----------------:|---------:|---------:|
-| $Q_{s,0}^2$ [GeV²] | 0.124 | 0.090 | 0.00721 | 0.060 | 0.104 |
-| $\gamma$ | 3.23 | 1.6 | 1 | 1 | 1 |
-| $e_c$ | 1 | 1 | 1 | 38.9 | 1 |
-| $\sigma_0/2$ [mb] | 9.08 | 20.7 | 22.8 | 13.9 | 18.81 |
-| $C^2$ (running coupling) | 1.74 | 663 | 9.83 | 4.60 | 14.5 |
-| $x_0$ | 1 | 1 | 1 | 0.01 | 0.01 |
-| $\Lambda_\mathrm{QCD}$ [GeV] | 0.241 | 0.241 | 0.241 | 0.241 | 0.241 |
-| $N_f$ | 3 | 3 | 4 | 3 | 3 |
-| BK equation | LO, KCBK | LO, KCBK | NLO, double + single log resummed | LO rcBK | LO rcBK |
-| Running-coupling prescription | Balitsky (LO) | parent dipole | Balitsky (LO kernel), smallest dipole (NLO kernel) | Balitsky | Balitsky |
+| Parameter | `kcbk_bal` | `kcbk_pd` | `nlobk_mv_balsd` | `lo_mve` | `lo_mv1` | `lo_mve_cc_set_0` |
+|-----------|-----------:|----------:|-----------------:|---------:|---------:|------------------:|
+| $Q_{s,0}^2$ [GeV²] | 0.124 | 0.090 | 0.00721 | 0.060 | 0.104 | 0.054424 |
+| $\gamma$ | 3.23 | 1.6 | 1 | 1 | 1 | 1 |
+| $e_c$ | 1 | 1 | 1 | 38.9 | 1 | 58.532 |
+| $\sigma_0/2$ [mb] | 9.08 | 20.7 | 22.8 | 13.9 | 18.81 | 14.343 |
+| $C^2$ (running coupling) | 1.74 | 663 | 9.83 | 4.60 | 14.5 | 5.1985 |
+| $x_0$ | 1 | 1 | 1 | 0.01 | 0.01 | 0.01 |
+| $\Lambda_\mathrm{QCD}$ [GeV] | 0.241 | 0.241 | 0.241 | 0.241 | 0.241 | 0.241 |
+| $N_f$ | 3 | 3 | 4 | 3 | 3 | 3 |
+| BK equation | LO, KCBK | LO, KCBK | NLO, double + single log resummed | LO rcBK | LO rcBK | LO rcBK |
+| Running-coupling prescription | Balitsky (LO) | parent dipole | Balitsky (LO kernel), smallest dipole (NLO kernel) | Balitsky | Balitsky | Balitsky |
 
 Nuclei:
 
 | Parameter | Au | Pb | Ag |
 |-----------|---:|---:|---:|
-| $A$ | 197 | 208 | 40 |
-| Woods–Saxon radius $R_A$ | 6.37 fm | 6.49 fm | 3.53 fm |
-| Woods–Saxon surface thickness $d$ | 0.54 fm | 0.54 fm | 0.542 fm |
+| $A$ | 197 | 208 | 107 |
+| Woods–Saxon radius $R_A$ | 6.37 fm | 6.49 fm | 5.14 fm |
+| Woods–Saxon surface thickness $d$ | 0.54 fm | 0.54 fm | 0.54 fm |
 
-For Au and Pb, $R_A = (1.12 A^{1/3} - 0.86 A^{-1/3})$ fm and $d = 0.54$ fm, as in [arXiv:2311.10491](https://arxiv.org/abs/2311.10491). These defaults are used for any nucleus
-not listed in `WS_PARAMS` in `generate_ic.py`. The Ag values are from [Nucl. Phys. A 274, 28 (1976)](https://inspirehep.net/literature/1445613), same as in [IP-Glasma](https://github.com/schenke/ipglasma).
+$R_A = (1.12 A^{1/3} - 0.86 A^{-1/3})$ fm and $d = 0.54$ fm, as in [arXiv:2311.10491](https://arxiv.org/abs/2311.10491). Other values can be set per nucleus in
+`WS_PARAMS` in `generate_ic.py`.
 
 ### Evolution
 
@@ -152,7 +163,10 @@ rcbk -ic MV 0.060 1 0.01 38.9 -alphas_scaling 4.60 -rc BALITSKY -maxy 10 -fast -
 rcbk -ic FILE lo_mve/Au/ic_Au_b_<b>.dat 0.01 -alphas_scaling 4.60 -rc BALITSKY -maxy 10 -fast -minr 1e-6 -output lo_mve/Au/Au_b_<b>.dat
 ```
 
-and for `lo_mv1` the same with `-ic MV 0.104 1 0.01 1` and `-alphas_scaling 14.5`. rcbk has
+for `lo_mv1` the same with `-ic MV 0.104 1 0.01 1` and `-alphas_scaling 14.5`, and for
+`lo_mve_cc_set_0` with `-ic MV 0.05442448717799685 1 0.01 58.53206606227086` and
+`-alphas_scaling 5.198474773289203`. (The proton file `LO_MVe/bks/0.dat` in the
+camcasuga/bayesian_alldata repository was computed with `-maxy 12` and the default `minr` $= 10^{-9}$.) rcbk has
 $N_f = 3$ hard-coded and no `-nf` option. `-minr` must come after `-ic FILE`, which otherwise
 sets the smallest $r$ of the grid to the smallest $r$ in the file.
 
@@ -170,7 +184,7 @@ Here $\mu_0/\Lambda_\mathrm{QCD} = 2.5$ and $c = 0.2$. These two values make the
 freeze smoothly in the infrared at $\alpha_s \approx 0.76$ for $N_f = 3$. The fit parameter
 $C^2$ sets the relation between the transverse coordinate $r$ and the momentum scale.
 
-The LO rcBK fits (`lo_mve`, `lo_mv1`) use instead the one-loop coupling with a sharp
+The LO rcBK fits (`lo_*`) use instead the one-loop coupling with a sharp
 infrared cutoff,
 
 $$
@@ -247,7 +261,7 @@ and it compares $\int \mathrm{d}^2 b\, N_A$ (with the $b > b_\mathrm{max}$ tail 
 dilute form) with $A\,\frac{\sigma_0}{2} N_p$.
 
 ```bash
-python3 verify_lo.py            # both fits; or e.g. python3 verify_lo.py lo_mve
+python3 verify_lo.py            # all LO rcBK fits; or e.g. python3 verify_lo.py lo_mve
 ```
 
 ## References
@@ -259,8 +273,9 @@ python3 verify_lo.py            # both fits; or e.g. python3 verify_lo.py lo_mve
 - LO rcBK fit with MV$^e$ initial condition (`lo_mve`) and the dipole–nucleus initial
   condition: C. Casuga, J. Karhunen, H. Mäntysaari,
   [arXiv:2311.10491](https://arxiv.org/abs/2311.10491)
+- Posterior samples of the LO rcBK MV$^e$ fit (`lo_mve_cc_set_0`):
+  [github.com/camcasuga/bayesian_alldata](https://github.com/camcasuga/bayesian_alldata)
 - Optical Glauber initial condition for nuclei and the LO rcBK MV fit (`lo_mv1`):
   T. Lappi, H. Mäntysaari, [arXiv:1309.6963](https://arxiv.org/abs/1309.6963)
-- Woods–Saxon parameters for Ag: J. M. Finn et al., Nucl. Phys. A 274, 28 (1976)
 - BK solvers: [github.com/hejajama/nlobk](https://github.com/hejajama/nlobk),
   [github.com/hejajama/rcbk](https://github.com/hejajama/rcbk)
